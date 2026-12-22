@@ -19,13 +19,28 @@ bun install
 bun run dev
 ```
 
-## Build et publication
+## Build
 
 ```sh
 bun run build
 ```
 
-Le build produit `dist/`. Le fichier `deploy.json` décrit le Worker et les assets à publier sur Freebuff Sites. Le Worker `worker/index.js` sert simplement les fichiers de `dist/` via la liaison `ASSETS`.
+Le build produit `dist/`.
+
+## Publication sur Vercel
+
+Le site est statique. Il n’a besoin d’aucune variable d’environnement.
+
+Le fichier `vercel.json` fixe les réglages : framework `vite`, installation `bun install`, build `bun run build`, dossier de sortie `dist`.
+
+Deux méthodes :
+
+1. **Depuis GitHub (recommandé)** : dans Vercel, ajoutez un projet et importez le dépôt `johney123/cfc-ensm`. Vercel lit `vercel.json`. Chaque push sur `main` republie le site.
+2. **Depuis la CLI Vercel** :
+
+```sh
+npx vercel deploy --prod
+```
 
 ## Structure
 
@@ -35,5 +50,5 @@ Le build produit `dist/`. Le fichier `deploy.json` décrit le Worker et les asse
 - `public/logo.svg`, `public/favicon.svg` — identité visuelle
 - `public/assets/club-members.jpg` — membres du CFC devant le mur du club (section « Le club »)
 - `public/assets/club-talk.jpg`, `club-video.jpg`, `club-training.jpg` — galerie de la section « Le club »
-- `worker/index.js` — Worker de publication
-- `deploy.json` — manifeste de déploiement Freebuff Sites
+- `vercel.json` — réglages de publication Vercel
+- `worker/index.js`, `deploy.json` — ancienne publication Freebuff Sites (non utilisés par Vercel)
