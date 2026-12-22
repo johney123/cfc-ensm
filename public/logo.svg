@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 720" role="img" aria-labelledby="logo-title logo-desc">
+  <title id="logo-title">CFC — Club Formation des Compétences</title>
+  <desc id="logo-desc">Logo violet avec les lettres CFC, un arc rouge et les noms arabe et français du club.</desc>
+  <rect width="720" height="720" rx="38" fill="#4b2e8f"/>
+  <g fill="none" stroke="#fff" stroke-width="72" stroke-linecap="butt">
+    <path d="M 247.8 288.4 A 64 64 0 1 0 247.8 383.6"/>
+    <path d="M 557.8 288.4 A 64 64 0 1 0 557.8 383.6"/>
+  </g>
+  <path fill="#d62a4b" d="M 228 270 C 270 180 450 180 492 270 C 440 228 280 228 228 270 Z"/>
+  <rect x="326" y="278" width="68" height="158" fill="#fff"/>
+  <path fill="#fff" d="M 342 186 C 342 138 376 114 430 114 L 430 160 C 402 159 380 167 376 186 Z"/>
+  <text x="360" y="546" text-anchor="middle" fill="#fff" font-family="'IBM Plex Sans Arabic', 'Noto Sans Arabic', 'Segoe UI', Tahoma, sans-serif" font-size="40" font-weight="600">نادي تكوين الكفاءات</text>
+  <text x="360" y="596" text-anchor="middle" fill="#fff" font-family="'DM Sans', 'Segoe UI', Arial, sans-serif" font-size="29" font-weight="400" letter-spacing="0.2">Club Formation des compétences</text>
+</svg>
