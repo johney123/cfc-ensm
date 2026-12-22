@@ -1,0 +1,34 @@
+name: Sync CFC site source
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/sync-site.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and unpack the site source
+        run: |
+          curl -fsSL "https://cfc-ensm-kolea-bkxgtk.freebuff.site/cfc-ensm-source.zip?run=2" -o /tmp/site.zip
+          unzip -q /tmp/site.zip -d /tmp/site
+          test -f /tmp/site/index.html
+      - name: Copy files into the repository
+        run: |
+          shopt -s dotglob
+          cp -r /tmp/site/* .
+          rm -f .github/workflows/sync-site.yml
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "No changes to commit"; exit 0; fi
+          git commit -m "Sync latest site source (mobile caption fix)"
+          git push
