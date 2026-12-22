@@ -2692,6 +2692,11 @@ button {
     border-radius: 22px;
   }
 
+  .photo-caption {
+    top: 0.85rem;
+    bottom: auto;
+  }
+
   .club-gallery {
     grid-template-columns: 1fr;
     gap: 0.9rem;
